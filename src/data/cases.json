@@ -1,8 +1,163 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-16T10:46:25.491Z",
+  "generatedAt": "2026-11-23T11:57:17.486Z",
   "aliases": [],
   "cases": [
+    {
+      "id": "hf-rbai86-laya-as-judge-demo",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/rbai86/laya-as-judge-demo",
+      "title": "laya-as-judge-demo",
+      "author": {
+        "name": "rbai86",
+        "handle": "rbai86",
+        "profileUrl": "https://huggingface.co/rbai86"
+      },
+      "createdAt": "2026-11-23T07:04:52.000Z",
+      "excerpt": "HuggingFace 上的 Laya 相关模型（static）。",
+      "lang": "zh",
+      "metrics": {
+        "likes": 1
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/rbai86/laya-as-judge-demo.png",
+      "tags": [],
+      "variants": [],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:17.486Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-sodan-laya-cua",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/sodan/laya-cua",
+      "title": "laya-cua",
+      "author": {
+        "name": "sodan",
+        "handle": "sodan",
+        "profileUrl": "https://huggingface.co/sodan"
+      },
+      "createdAt": "2026-11-18T18:10:23.000Z",
+      "excerpt": "One repo, two Laya checkpoints. Root = computer-use action type (AgentNet). functioncalling/ = call or no-call and which function (Glaive). Both are decision layers: they do not write text, coordinates or arguments, and they do not read screenshots.",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "code": {
+        "lang": "python",
+        "snippet": "import laya\nfrom huggingface_hub import snapshot_download\n\n\n\n\nACTIONS = {\n  \"click\": \"click or tap a UI element\", \"type\": \"type text into a focused field\",\n  \"key\": \"press a key or shortcut\", \"scroll\": \"scroll the view\",\n  \"navigate\": \"open a URL or switch app or tab\", \"move\": \"move the mouse without clicking (hover)\",\n  \"wait\": \"wait for the page or app to load\", \"drag\": \"drag and drop or select by dragging\",\n  \"done\": \"the task is already complete, stop\",\n}\nQUESTIONS = {\n  \"action_type\": {\"type\": \"choice\", \"instructions\": \"Which action type should the agent take next?\", \"criteria\": ACTIONS},\n  \"task_done\":   {\"type\": \"noul\",   \"instructions\": \"Is the task already fully complete on screen?\"},\n}\nagent = laya.Agent(snapshot_download(\"sodan/laya-cua\"), device=\"cuda\")  # or \"cpu\"\nstate = {\"task\": \"Open the settings app and turn on dark mode\",\n         \"screen\": \"Settings window. Sidebar: Network, Display, Sound. Display page shows Theme: Light.\",\n         \"history\": [\"opened Settings\"]}\nres = agent.predict(state, QUESTIONS)\nprint(res[\"answers\"][\"action_type\"][\"choice\"], res[\"answers\"][\"task_done\"][\"noul\"])"
+      },
+      "metrics": {
+        "likes": 1
+      },
+      "imageUrl": "https://raw.githubusercontent.com/somdipto/laya-cua/main/results/m2w_target_results_target900.png",
+      "tags": [
+        "agent"
+      ],
+      "variants": [],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:00.655Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-umitaslan-laya-gguf",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/umitaslan/Laya-GGUF",
+      "title": "Laya-GGUF",
+      "author": {
+        "name": "umitaslan",
+        "handle": "umitaslan",
+        "profileUrl": "https://huggingface.co/umitaslan"
+      },
+      "createdAt": "2026-11-17T19:43:25.000Z",
+      "excerpt": "Laya, convaiinnovations' decision model, as GGUF files for llama.cpp. Laya is a ModernBERT encoder with an option-scoring head: it has no language-model head, and it scores options for a question about a state. llama-server serves it through POST /v1/systemone. The decision extension for NetLogo, which lets turtles choose among labels, detects such a model and sends decision:pick there.",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "metrics": {
+        "likes": 0
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/umitaslan/Laya-GGUF.png",
+      "tags": [
+        "scoring"
+      ],
+      "variants": [],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:03.201Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-sensein-layalink",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/sensein/layalink",
+      "title": "layalink",
+      "author": {
+        "name": "sensein",
+        "handle": "sensein",
+        "profileUrl": "https://huggingface.co/sensein"
+      },
+      "createdAt": "2026-11-16T03:36:19.000Z",
+      "excerpt": "LayaLink is a typed decisions for concept mapping and alignment. It is finetuned on convaiinnovations/laya.",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "code": {
+        "lang": "bash",
+        "snippet": "pip install \"laya @ git+https://github.com/NandhaKishorM/laya.git@80a1da1fa5448ea12163f4d977935625a0aea670\""
+      },
+      "metrics": {
+        "likes": 0
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/sensein/layalink.png",
+      "tags": [
+        "fine-tune"
+      ],
+      "variants": [],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:08.677Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-goodmai-laya",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/goodmai/laya",
+      "title": "laya",
+      "author": {
+        "name": "goodmai",
+        "handle": "goodmai",
+        "profileUrl": "https://huggingface.co/goodmai"
+      },
+      "createdAt": "2026-11-15T05:56:57.000Z",
+      "excerpt": "⚡ Запустить в Basalt v0.11.0 · bas-alt.vercel.app (macOS 27+ · Swift 6.4 · Apple Silicon, без Python) · Upstream source: convaiinnovations/laya: bash basalt serve --model goodmai/gemma-4-12B-it-qat-4bit --decision-model goodmai/laya --rest",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "code": {
+        "lang": "bash",
+        "snippet": "> basalt serve --model goodmai/gemma-4-12B-it-qat-4bit --decision-model goodmai/laya --rest\n>"
+      },
+      "metrics": {
+        "likes": 0
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/goodmai/laya.png",
+      "tags": [],
+      "variants": [
+        "english"
+      ],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:05.340Z",
+      "curatedBy": "auto"
+    },
     {
       "id": "medium-pub-towardsai-net-a-third-of-the-price-but-not-a-second-opinion-pplx-decider-v1-2-in-the-decision-model-ring-0990f0b7e9a9",
       "sourceType": "blog",
@@ -26,6 +181,42 @@
       "variants": [],
       "links": [],
       "curatedAt": "2026-11-16T10:46:25.491Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-pavanmantha-mednli-laya",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/pavanmantha/mednli_laya",
+      "title": "mednli_laya",
+      "author": {
+        "name": "pavanmantha",
+        "handle": "pavanmantha",
+        "profileUrl": "https://huggingface.co/pavanmantha"
+      },
+      "createdAt": "2026-11-10T15:22:06.000Z",
+      "excerpt": "Laya decision model fine-tuned as a three-way medical claim checker. Given a claim and a piece of evidence, it answers supported, unsupported or contradicted.",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "code": {
+        "lang": "python",
+        "snippet": "import laya\n\nagent = laya.load(\"pavanmantha/mednli_laya\")\nquestions = {\n  \"verdict\": {\n    \"type\": \"choice\",\n    \"instructions\": \"Decide whether the cited text supports the claim.\",\n    \"criteria\": {\n      \"supported\": \"the cited text confirms the claim\",\n      \"unsupported\": \"the cited text does not say enough to confirm or deny the claim\",\n      \"contradicted\": \"the cited text states the opposite of the claim\"\n    }\n  }\n}\nstate = {\"claim\": \"Patient has elevated Cr\", \"evidence\": \"Labs were notable for Cr 1.7 (baseline 0.5).\"}\nprint(agent.predict(state, questions)[\"answers\"][\"verdict\"])"
+      },
+      "metrics": {
+        "likes": 8
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/pavanmantha/mednli_laya.png",
+      "tags": [
+        "agent",
+        "fine-tune",
+        "routing"
+      ],
+      "variants": [],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:10.940Z",
       "curatedBy": "auto"
     },
     {
@@ -111,6 +302,43 @@
       "variants": [],
       "links": [],
       "curatedAt": "2026-11-09T11:01:28.547Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-lucasgitguy-co-spot-snake-laya-multilingual-v0-1",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/Lucasgitguy-co/spot-snake-laya-multilingual-v0.1",
+      "title": "spot-snake-laya-multilingual-v0.1",
+      "author": {
+        "name": "Lucasgitguy-co",
+        "handle": "Lucasgitguy-co",
+        "profileUrl": "https://huggingface.co/Lucasgitguy-co"
+      },
+      "createdAt": "2026-11-06T08:55:30.000Z",
+      "excerpt": "A Laya typed-decision model post-trained on the room-then-heading teacher for Spot's Biscuit Snake. The starting checkpoint was convaiinnovations/laya-multilingual.",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "code": {
+        "lang": "python",
+        "snippet": "import json\n\nimport laya\nfrom huggingface_hub import hf_hub_download\n\ndata = hf_hub_download(\n    \"Lucasgitguy-co/spot-snake-decisions-v0.2\",\n    \"challenge_test.jsonl\",\n    repo_type=\"dataset\",\n)\nwith open(data, encoding=\"utf-8\") as stream:\n    example = json.loads(next(stream))\n\nmodel = laya.load(\"Lucasgitguy-co/spot-snake-laya-multilingual-v0.1\")\nanswer = model.predict(example[\"state\"], example[\"questions\"], min_confidence=0)\nprint(answer[\"answers\"][\"move\"][\"choice\"])"
+      },
+      "metrics": {
+        "likes": 0
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Lucasgitguy-co/spot-snake-laya-multilingual-v0.1.png",
+      "tags": [
+        "multilingual",
+        "fine-tune"
+      ],
+      "variants": [
+        "multilingual"
+      ],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:10.355Z",
       "curatedBy": "auto"
     },
     {
@@ -300,6 +528,81 @@
       "curatedBy": "auto"
     },
     {
+      "id": "hf-cacadosman-laya-id-online-gambling-judol-promotion",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/cacadosman/laya-id-online-gambling-judol-promotion",
+      "title": "laya-id-online-gambling-judol-promotion",
+      "author": {
+        "name": "cacadosman",
+        "handle": "cacadosman",
+        "profileUrl": "https://huggingface.co/cacadosman"
+      },
+      "createdAt": "2026-10-28T04:55:45.000Z",
+      "excerpt": "A fine-tuned convaiinnovations/laya-multilingual checkpoint for detecting Indonesian YouTube comments and Saweria donation messages that promote online gambling (JUDOL).",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "code": {
+        "lang": "bash",
+        "snippet": "pip install laya huggingface_hub"
+      },
+      "metrics": {
+        "likes": 1
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/cacadosman/laya-id-online-gambling-judol-promotion.png",
+      "tags": [
+        "multilingual",
+        "fine-tune"
+      ],
+      "variants": [
+        "multilingual"
+      ],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:13.162Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-lumierenoir-laya-duplex-cascade-pt-br",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/lumierenoir/laya-duplex-cascade-pt-br",
+      "title": "laya-duplex-cascade-pt-br",
+      "author": {
+        "name": "lumierenoir",
+        "handle": "lumierenoir",
+        "profileUrl": "https://huggingface.co/lumierenoir"
+      },
+      "createdAt": "2026-10-28T01:46:06.000Z",
+      "excerpt": "A 322M-parameter typed decision companion for cascaded full-duplex dialogue. It replaces the 0.8B causal-LM tag classifier in the MTP-like stack with Laya multilingual, fine-tuned with unsloth's FastDecisionModel / DecisionTrainer.",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "code": {
+        "lang": "python",
+        "snippet": "from unsloth import FastDecisionModel\nimport torch\n\nmodel, tokenizer = FastDecisionModel.from_pretrained(\n    \"lumierenoir/laya-duplex-cascade-pt-br\",\n    max_seq_length=640,\n    dtype=torch.float16,\n)\n\nstate = {\n    \"language\": \"pt-BR\",\n    \"stream\": \"audio\",              # \"text\" or \"audio\"\n    \"event\": {\n        \"kind\": \"final\",            # partial | final | silence\n        \"ends_turn\": True,\n        \"text\": \"Qual é o prazo?\",\n        \"has_words\": True,\n        \"word_count\": 3,\n        \"terminal_punctuation\": True,\n        \"punctuation\": \"?\",\n        \"question\": True,\n        \"system_speaking\": False,\n        \"user_turn_state\": \"complete_now\",\n    },\n    \"recent\": [],\n}\nanswer = FastDecisionModel.predict(\n    model, tokenizer, state, {\"action\": {\n        \"question\": \"O que o companheiro deve fazer?\",\n        \"options\": [\"no_tag\", \"user_is_speaking\", \"user_finish_speaking\",\n                    \"user_interruption\", \"user_backchannel\",\n                    \"user_is_thinking\", \"system_backchannel\"],\n    }}\n)\nprint(answer[\"action\"])"
+      },
+      "metrics": {
+        "likes": 0
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/lumierenoir/laya-duplex-cascade-pt-br.png",
+      "tags": [
+        "classification",
+        "multilingual",
+        "fine-tune"
+      ],
+      "variants": [
+        "multilingual"
+      ],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:12.043Z",
+      "curatedBy": "auto"
+    },
+    {
       "id": "hf-pixmelt-laya",
       "sourceType": "huggingface",
       "canonicalUrl": "https://huggingface.co/PIXMELT/laya",
@@ -334,6 +637,36 @@
       ],
       "links": [],
       "curatedAt": "2026-11-16T10:45:49.889Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "hf-johnson-ai-writing-detector-laya-zh",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/johnson/AI-writing-detector-laya-zh",
+      "title": "AI-writing-detector-laya-zh",
+      "author": {
+        "name": "johnson",
+        "handle": "johnson",
+        "profileUrl": "https://huggingface.co/johnson"
+      },
+      "createdAt": "2026-10-27T02:13:12.000Z",
+      "excerpt": "基于 Laya（421M 多语 System One 决策模型）微调的中文论文句级 AI 写作检测器： 判断一句话是人工撰写、AI 轻度润色，还是 AI 改写。",
+      "lang": "zh",
+      "code": {
+        "lang": "bash",
+        "snippet": "pip install laya huggingface_hub"
+      },
+      "metrics": {
+        "likes": 0
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/johnson/AI-writing-detector-laya-zh.png",
+      "tags": [
+        "multilingual",
+        "fine-tune"
+      ],
+      "variants": [],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:10.072Z",
       "curatedBy": "auto"
     },
     {
@@ -543,46 +876,6 @@
       "variants": [],
       "links": [],
       "curatedAt": "2026-10-26T08:37:52.249Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-justusgeorge10-laya",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/justusgeorge10/laya",
-      "title": "laya",
-      "author": {
-        "name": "justusgeorge10",
-        "handle": "justusgeorge10",
-        "profileUrl": "https://huggingface.co/justusgeorge10"
-      },
-      "createdAt": "2026-10-22T12:00:38.000Z",
-      "excerpt": "Multilingual, non-autoregressive System 1 decision model. Give it a state (text, email, ticket, or JSON) and typed questions; it returns typed answers with mathematically calibrated probabilities in a single forward pass (~33 ms) across 100+ languages. Trained with reinforcement learning against strictly proper scoring rules (RLCD), so reporting honest probabilities is the only way to maximise reward. It never generates text, so there is nothing to parse a...",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "python",
-        "snippet": "> result = router.predict(long_document, questions, model=\"multilingual\", max_len=8192)\n>"
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://raw.githubusercontent.com/NandhaKishorM/laya/main/assets/long_context_8192.png",
-      "tags": [
-        "routing",
-        "scoring",
-        "multilingual",
-        "fine-tune"
-      ],
-      "variants": [
-        "multilingual",
-        "english"
-      ],
-      "links": [],
-      "curatedAt": "2026-11-02T10:40:34.053Z",
       "curatedBy": "auto"
     },
     {
@@ -816,174 +1109,6 @@
       "curatedBy": "auto"
     },
     {
-      "id": "hf-aac6fef-laya-typed-decisions-coreml-adaptive-fp16",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/aac6fef/laya-typed-decisions-coreml-adaptive-fp16",
-      "title": "laya-typed-decisions-coreml-adaptive-fp16",
-      "author": {
-        "name": "aac6fef",
-        "handle": "aac6fef",
-        "profileUrl": "https://huggingface.co/aac6fef"
-      },
-      "createdAt": "2026-10-20T01:39:33.000Z",
-      "excerpt": "Native Core ML conversion of convaiinnovations/laya-typed-decisions, pinned source revision f9ab0b228f0fc0f14d873dbc99038f135c2da1b2. Requires laya-coreml = 0.5.1, Apple silicon and macOS 15+. Tested on M3 Max. This is an independent conversion.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "python",
-        "snippet": "import laya_coreml as laya\nwith laya.load(\"aac6fef/laya-typed-decisions-coreml-adaptive-fp16\") as agent:\n    result = agent.predict(\"The customer requests a refund.\", {\n        \"refund\": {\"type\": \"noul\", \"instructions\": \"Does the customer request a refund?\"}\n    })"
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/aac6fef/laya-typed-decisions-coreml-adaptive-fp16.png",
-      "tags": [
-        "agent"
-      ],
-      "variants": [
-        "typed-decisions"
-      ],
-      "links": [],
-      "curatedAt": "2026-10-26T08:37:47.836Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-aac6fef-laya-coreml-adaptive-fp32",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/aac6fef/laya-coreml-adaptive-fp32",
-      "title": "laya-coreml-adaptive-fp32",
-      "author": {
-        "name": "aac6fef",
-        "handle": "aac6fef",
-        "profileUrl": "https://huggingface.co/aac6fef"
-      },
-      "createdAt": "2026-10-20T01:33:30.000Z",
-      "excerpt": "Native Core ML conversion of convaiinnovations/laya, pinned source revision c5d78730f3493e4fe16d61507ef4b78eef7318cf. Requires laya-coreml = 0.5.1, Apple silicon and macOS 15+. Tested on M3 Max. This is an independent conversion.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "python",
-        "snippet": "import laya_coreml as laya\nwith laya.load(\"aac6fef/laya-coreml-adaptive-fp32\") as agent:\n    result = agent.predict(\"The customer requests a refund.\", {\n        \"refund\": {\"type\": \"noul\", \"instructions\": \"Does the customer request a refund?\"}\n    })"
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/aac6fef/laya-coreml-adaptive-fp32.png",
-      "tags": [
-        "agent"
-      ],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-11-02T10:40:33.682Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-aac6fef-laya-coreml-adaptive-fp16",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/aac6fef/laya-coreml-adaptive-fp16",
-      "title": "laya-coreml-adaptive-fp16",
-      "author": {
-        "name": "aac6fef",
-        "handle": "aac6fef",
-        "profileUrl": "https://huggingface.co/aac6fef"
-      },
-      "createdAt": "2026-10-20T01:14:50.000Z",
-      "excerpt": "Native Core ML conversion of convaiinnovations/laya, pinned source revision c5d78730f3493e4fe16d61507ef4b78eef7318cf. Requires laya-coreml = 0.5.1, Apple silicon and macOS 15+. Tested on M3 Max. This is an independent conversion.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "python",
-        "snippet": "import laya_coreml as laya\nwith laya.load(\"aac6fef/laya-coreml-adaptive-fp16\") as agent:\n    result = agent.predict(\"The customer requests a refund.\", {\n        \"refund\": {\"type\": \"noul\", \"instructions\": \"Does the customer request a refund?\"}\n    })"
-      },
-      "metrics": {
-        "likes": 1
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/aac6fef/laya-coreml-adaptive-fp16.png",
-      "tags": [
-        "agent"
-      ],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-11-02T10:40:34.319Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-borcherding-voice-decisions-laya-v4",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/Borcherding/voice-decisions-laya-v4",
-      "title": "voice-decisions-laya-v4",
-      "author": {
-        "name": "Borcherding",
-        "handle": "Borcherding",
-        "profileUrl": "https://huggingface.co/Borcherding"
-      },
-      "createdAt": "2026-10-19T07:52:41.000Z",
-      "excerpt": "One Laya decision model that makes the three fast calls voice mode needs in Unsloth Studio and Unsloth Desktop, in a single forward pass each:",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "bash",
-        "snippet": "hf download Borcherding/voice-decisions-laya-v4 --local-dir ~/.unsloth/studio/outputs/voice-decisions-laya-v4"
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20made%20with%20love.png",
-      "tags": [],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-10-26T08:37:44.426Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-algolyzer-laya-bangla",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/algolyzer/laya-bangla",
-      "title": "laya-bangla",
-      "author": {
-        "name": "algolyzer",
-        "handle": "algolyzer",
-        "profileUrl": "https://huggingface.co/algolyzer"
-      },
-      "createdAt": "2026-10-18T07:17:26.000Z",
-      "excerpt": "A model that makes fixed decisions about Bangla text: which option fits, yes or no, and how much. It reads Bangla script, Banglish (Bangla written in English letters), and Bangla-English mixed text.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "bash",
-        "snippet": "pip install \"laya==0.4.11\""
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/algolyzer/laya-bangla.png",
-      "tags": [],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-11-02T10:40:32.225Z",
-      "curatedBy": "auto"
-    },
-    {
       "id": "hf-yunkunsong-laya-heart-gemma-e2b-v4-gguf",
       "sourceType": "huggingface",
       "canonicalUrl": "https://huggingface.co/YunkunSong/laya-heart-gemma-e2b-v4-GGUF",
@@ -1081,40 +1206,6 @@
       "variants": [],
       "links": [],
       "curatedAt": "2026-11-09T11:01:11.800Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-jonasaise-laya-swedish-preference-gate",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/jonasaise/laya-swedish-preference-gate",
-      "title": "laya-swedish-preference-gate",
-      "author": {
-        "name": "jonasaise",
-        "handle": "jonasaise",
-        "profileUrl": "https://huggingface.co/jonasaise"
-      },
-      "createdAt": "2026-10-14T17:17:32.000Z",
-      "excerpt": "A ~10 ms judge for Swedish text. One forward pass of a fine-tuned Laya decision model (mmBERT-base backbone) answers one of five questions, as a \"System 1\" filter in front of a slow LLM judge.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "bash",
-        "snippet": "uv pip install \"git+https://github.com/joenaess/laya-swedish-preference-gate\""
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/jonasaise/laya-swedish-preference-gate.png",
-      "tags": [
-        "fine-tune"
-      ],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-10-19T08:35:19.797Z",
       "curatedBy": "auto"
     },
     {
@@ -1274,8 +1365,8 @@
         "snippet": "pip install --no-deps laya-guardrail pyyaml\nlaya-guard check --offline \"cat ~/.ssh/id_rsa\"     # [BLOCK] ... policy=credential-read"
       },
       "metrics": {
-        "stars": 40,
-        "forks": 10
+        "stars": 41,
+        "forks": 9
       },
       "imageUrl": "https://opengraph.githubassets.com/1/scs0209/laya-guard",
       "tags": [
@@ -1345,7 +1436,7 @@
       },
       "metrics": {
         "stars": 382,
-        "forks": 27
+        "forks": 30
       },
       "imageUrl": "https://opengraph.githubassets.com/1/Fruank4/laya-ort",
       "tags": [
@@ -1395,41 +1486,6 @@
       ],
       "links": [],
       "curatedAt": "2026-10-12T10:24:09.602Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-roeig-laya-hebrew-v2-1",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/RoeiG/Laya-Hebrew-V2.1",
-      "title": "Laya-Hebrew-V2.1",
-      "author": {
-        "name": "RoeiG",
-        "handle": "RoeiG",
-        "profileUrl": "https://huggingface.co/RoeiG"
-      },
-      "createdAt": "2026-10-09T08:17:48.000Z",
-      "excerpt": "A Laya-style decision model for Hebrew and English. You give it a state (the text or fields to judge) and questions: a choice between options, a score on a scale, or a yes/no claim. In one forward pass it returns a calibrated probability for every answer. It is a fast classifier that you configure at call time. It is not a chatbot and it does not generate text.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "bash",
-        "snippet": "git clone https://github.com/NandhaKishorM/laya && cd laya && git checkout v0.4.0\ngit apply /path/to/neobert_v0.4.0.patch   # from this repository (for v0.3.20: neobert.patch)\npip install -e .                          # torch, transformers 5.x"
-      },
-      "metrics": {
-        "likes": 3
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/RoeiG/Laya-Hebrew-V2.1.png",
-      "tags": [
-        "classification",
-        "scoring"
-      ],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-10-26T08:37:46.998Z",
       "curatedBy": "auto"
     },
     {
@@ -1489,36 +1545,6 @@
       "variants": [],
       "links": [],
       "curatedAt": "2026-11-02T10:40:35.847Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-eltonssouza-relay-laya",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/eltonssouza/relay-laya",
-      "title": "relay-laya",
-      "author": {
-        "name": "eltonssouza",
-        "handle": "eltonssouza",
-        "profileUrl": "https://huggingface.co/eltonssouza"
-      },
-      "createdAt": "2026-10-06T01:14:15.000Z",
-      "excerpt": "relay-laya-v5 is a versioned reference to the Candidate20 checkpoint used by Relay Harness. It supplies classifier decisions for laya/auto and optional task delegation. Relay validates the proposed tasks, selected resources, permissions, and completion evidence; the checkpoint does not enforce those controls itself.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "metrics": {
-        "likes": 1
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/eltonssouza/relay-laya.png",
-      "tags": [
-        "classification"
-      ],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-10-12T10:24:19.704Z",
       "curatedBy": "auto"
     },
     {
@@ -1698,39 +1724,6 @@
       "curatedBy": "auto"
     },
     {
-      "id": "hf-eric-ml-nlp-delveta-layachoice-v2",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/eric-ml-nlp/Delveta-LayaChoice-v2",
-      "title": "Delveta-LayaChoice-v2",
-      "author": {
-        "name": "eric-ml-nlp",
-        "handle": "eric-ml-nlp",
-        "profileUrl": "https://huggingface.co/eric-ml-nlp"
-      },
-      "createdAt": "2026-10-02T17:13:48.000Z",
-      "excerpt": "Delveta-LayaChoice-v2 is a capability-selection decision model with an explicit reject option. Given a user turn and a short list of candidate capabilities, it returns either the single capability that should handle the request or the dedicated REJECT decision when none of the candidates applies. It is a full-parameter fine-tune of Laya's multilingual decision model on Delveta's capability-selection task; it is not a general-purpose chat model. This releas...",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/eric-ml-nlp/Delveta-LayaChoice-v2.png",
-      "tags": [
-        "multilingual",
-        "fine-tune"
-      ],
-      "variants": [
-        "multilingual"
-      ],
-      "links": [],
-      "curatedAt": "2026-10-26T08:37:42.888Z",
-      "curatedBy": "auto"
-    },
-    {
       "id": "hf-ottosulin-safe-laya",
       "sourceType": "huggingface",
       "canonicalUrl": "https://huggingface.co/ottosulin/safe-laya",
@@ -1788,7 +1781,7 @@
         "snippet": "llama serve -hf ggml-org/Laya-GGUF"
       },
       "metrics": {
-        "likes": 41
+        "likes": 48
       },
       "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/ggml-org/Laya-GGUF.png",
       "tags": [],
@@ -2520,7 +2513,7 @@
         "detectedLang": "en"
       },
       "metrics": {
-        "likes": 12
+        "likes": 13
       },
       "imageUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyjjwomp895zxst4vlhez.png",
       "tags": [],
@@ -2616,8 +2609,8 @@
         "snippet": "curl -fsSL https://ollaya.dev/install.sh | sh\nollaya run winnow:e4b --preset triage \"Third time this year you've double-charged me. Refund it today or I'm cancelling and moving to a competitor.\""
       },
       "metrics": {
-        "stars": 1467,
-        "forks": 92
+        "stars": 1476,
+        "forks": 93
       },
       "imageUrl": "https://opengraph.githubassets.com/1/ollaya-dev/ollaya",
       "tags": [
@@ -2694,40 +2687,6 @@
       "curatedBy": "auto"
     },
     {
-      "id": "hf-sahilchachra-laya-typeddecisions-mxfp4",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/sahilchachra/Laya-TypedDecisions-MXFP4",
-      "title": "Laya-TypedDecisions-MXFP4",
-      "author": {
-        "name": "sahilchachra",
-        "handle": "sahilchachra",
-        "profileUrl": "https://huggingface.co/sahilchachra"
-      },
-      "createdAt": "2026-09-23T12:13:26.000Z",
-      "excerpt": "This is the Typed-Decisions encoder backbone of convaiinnovations/laya (ModernBERT-large, 421M params, 1024 hidden size, 28 layers, 1024 token context), quantized to MXFP4 for MLX on Apple Silicon.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "bash",
-        "snippet": "pip install mlx-embeddings"
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/sahilchachra/Laya-TypedDecisions-MXFP4.png",
-      "tags": [
-        "deploy"
-      ],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-09-28T09:28:46.422Z",
-      "curatedBy": "auto"
-    },
-    {
       "id": "hf-sahilchachra-laya-multilingual-mxfp8",
       "sourceType": "huggingface",
       "canonicalUrl": "https://huggingface.co/sahilchachra/Laya-Multilingual-MXFP8",
@@ -2762,43 +2721,6 @@
       ],
       "links": [],
       "curatedAt": "2026-09-28T09:28:43.898Z",
-      "curatedBy": "auto"
-    },
-    {
-      "id": "hf-sahilchachra-laya-multilingual-mxfp4",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/sahilchachra/Laya-Multilingual-MXFP4",
-      "title": "Laya-Multilingual-MXFP4",
-      "author": {
-        "name": "sahilchachra",
-        "handle": "sahilchachra",
-        "profileUrl": "https://huggingface.co/sahilchachra"
-      },
-      "createdAt": "2026-09-23T12:12:32.000Z",
-      "excerpt": "This is the Multilingual encoder backbone of convaiinnovations/laya (mmBERT-base (100+ languages), 322M params, 768 hidden size, 22 layers, 1024 token context), quantized to MXFP4 for MLX on Apple Silicon.",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "bash",
-        "snippet": "pip install mlx-embeddings"
-      },
-      "metrics": {
-        "likes": 0
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/sahilchachra/Laya-Multilingual-MXFP4.png",
-      "tags": [
-        "multilingual",
-        "deploy"
-      ],
-      "variants": [
-        "multilingual"
-      ],
-      "links": [],
-      "curatedAt": "2026-09-28T09:28:47.895Z",
       "curatedBy": "auto"
     },
     {
@@ -2908,6 +2830,38 @@
       "curatedBy": "auto"
     },
     {
+      "id": "hf-mlboydaisuke-laya-multilingual-coreai",
+      "sourceType": "huggingface",
+      "canonicalUrl": "https://huggingface.co/mlboydaisuke/Laya-Multilingual-CoreAI",
+      "title": "Laya-Multilingual-CoreAI",
+      "author": {
+        "name": "mlboydaisuke",
+        "handle": "mlboydaisuke",
+        "profileUrl": "https://huggingface.co/mlboydaisuke"
+      },
+      "createdAt": "2026-09-23T10:28:33.000Z",
+      "excerpt": "Core AI is Apple's on-device ML runtime in iOS 27 / macOS 27 and the successor to Core ML: PyTorch models are exported with Apple's coreai-torch (LLMs: coreai.llm.export) into .aimodel bundles that run on the GPU or the Neural Engine.",
+      "lang": "en",
+      "translation": {
+        "status": "pending",
+        "targetLang": "zh-CN",
+        "detectedLang": "en"
+      },
+      "metrics": {
+        "likes": 1
+      },
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/mlboydaisuke/Laya-Multilingual-CoreAI.png",
+      "tags": [
+        "multilingual"
+      ],
+      "variants": [
+        "multilingual"
+      ],
+      "links": [],
+      "curatedAt": "2026-11-23T11:57:05.066Z",
+      "curatedBy": "auto"
+    },
+    {
       "id": "gh-tswawa-wechatvibe",
       "sourceType": "github",
       "canonicalUrl": "https://github.com/tswawa/WechatVibe",
@@ -2922,8 +2876,8 @@
       "excerpt": "微信聊天分析工具，支持本地 Laya 与 API 模型，提供意图识别、情绪感知、人物画像、群聊画像、好感度分析和 MBTI 聊天推测。",
       "lang": "zh",
       "metrics": {
-        "stars": 305,
-        "forks": 47
+        "stars": 310,
+        "forks": 49
       },
       "imageUrl": "https://opengraph.githubassets.com/1/tswawa/WechatVibe",
       "tags": [
@@ -2984,10 +2938,10 @@
       "lang": "zh",
       "code": {
         "lang": "bash",
-        "snippet": "node scripts/setup.mjs"
+        "snippet": "git clone https://github.com/anthonyli/laya-pilot.git\ncd laya-pilot\nnpm install\nnpm link            # 链接 laya 命令，并自动准备运行环境"
       },
       "metrics": {
-        "stars": 63,
+        "stars": 64,
         "forks": 18
       },
       "imageUrl": "https://opengraph.githubassets.com/1/anthonyli/laya-pilot",
@@ -3032,37 +2986,6 @@
       "curatedBy": "auto"
     },
     {
-      "id": "hf-tindang-laya-code",
-      "sourceType": "huggingface",
-      "canonicalUrl": "https://huggingface.co/tindang/laya-code",
-      "title": "laya-code",
-      "author": {
-        "name": "tindang",
-        "handle": "tindang",
-        "profileUrl": "https://huggingface.co/tindang"
-      },
-      "createdAt": "2026-09-23T05:48:31.000Z",
-      "excerpt": "A code-relevance re-ranker fine-tuned from Laya (ModernBERT-large encoder + typed-decision head, 421M parameters). Given a task description and a source-code chunk, it answers one yes/no (noul) question with a calibrated probability:",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "metrics": {
-        "likes": 3
-      },
-      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/tindang/laya-code.png",
-      "tags": [
-        "scoring",
-        "fine-tune"
-      ],
-      "variants": [],
-      "links": [],
-      "curatedAt": "2026-10-12T10:24:13.718Z",
-      "curatedBy": "auto"
-    },
-    {
       "id": "gh-1panel-dev-laya-server",
       "sourceType": "github",
       "canonicalUrl": "https://github.com/1Panel-dev/laya-server",
@@ -3086,8 +3009,8 @@
         "snippet": "docker run -d --name laya-server --init --restart unless-stopped \\\n  -p 8080:8080 \\\n  -v laya-data:/data \\\n  -e LAYA_ADMIN_USERNAME=admin \\\n  -e LAYA_ADMIN_PASSWORD='change-this-admin-password' \\\n  1panel/laya-server:latest"
       },
       "metrics": {
-        "stars": 113,
-        "forks": 60
+        "stars": 112,
+        "forks": 59
       },
       "imageUrl": "https://opengraph.githubassets.com/1/1Panel-dev/laya-server",
       "tags": [
@@ -3267,7 +3190,7 @@
       },
       "metrics": {
         "stars": 76,
-        "forks": 6
+        "forks": 5
       },
       "imageUrl": "https://opengraph.githubassets.com/1/bladedevoff/stuntd",
       "tags": [
@@ -3355,44 +3278,6 @@
       "curatedBy": "auto"
     },
     {
-      "id": "gh-tc3oliver-laya-apple",
-      "sourceType": "github",
-      "canonicalUrl": "https://github.com/tc3oliver/laya-apple",
-      "title": "laya-apple",
-      "author": {
-        "name": "tc3oliver",
-        "handle": "tc3oliver",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/57586652?v=4",
-        "profileUrl": "https://github.com/tc3oliver"
-      },
-      "createdAt": "2026-09-22T17:26:44Z",
-      "excerpt": "Correctness-validated heterogeneous Laya runtime for Apple Silicon (MLX GPU + Apple Neural Engine)",
-      "lang": "en",
-      "translation": {
-        "status": "pending",
-        "targetLang": "zh-CN",
-        "detectedLang": "en"
-      },
-      "code": {
-        "lang": "bash",
-        "snippet": "pip install 'laya-apple[ane]'   # MLX GPU + the Neural Engine runtime"
-      },
-      "metrics": {
-        "stars": 28,
-        "forks": 9
-      },
-      "imageUrl": "https://opengraph.githubassets.com/1/tc3oliver/laya-apple",
-      "tags": [
-        "deploy"
-      ],
-      "variants": [
-        "laya-mlx"
-      ],
-      "links": [],
-      "curatedAt": "2026-10-26T08:37:17.434Z",
-      "curatedBy": "auto"
-    },
-    {
       "id": "gh-thinkflowlab-system1-agents",
       "sourceType": "github",
       "canonicalUrl": "https://github.com/ThinkFlowLab/system1-agents",
@@ -3416,8 +3301,8 @@
         "snippet": "npx skills add ThinkFlowLab/system1-agents                                                              # the skill: Claude Code, Codex, Cursor\nclaude plugin marketplace add ThinkFlowLab/system1-agents && claude plugin install s1a@system1-agents   # plus the browser subagent and the MCP server"
       },
       "metrics": {
-        "stars": 184,
-        "forks": 26
+        "stars": 188,
+        "forks": 27
       },
       "imageUrl": "https://raw.githubusercontent.com/tinnel123666888/OmniJev/14dbec4f71e194852c8d7b88ab36ef639493f400/docs/media/v11/web.gif",
       "tags": [
@@ -3525,8 +3410,8 @@
         "snippet": "const hit = await getCache<T>(key);\nif (hit !== null) {\n  return hit;\n}\nconst value = await load();\nif (value !== null) {\n  await setCache(key, value);\n}\nreturn value;"
       },
       "metrics": {
-        "stars": 100,
-        "forks": 20
+        "stars": 108,
+        "forks": 21
       },
       "imageUrl": "https://opengraph.githubassets.com/1/angel291592/Intent-Router",
       "tags": [
@@ -3537,6 +3422,37 @@
       "variants": [],
       "links": [],
       "curatedAt": "2026-10-19T08:34:46.774Z",
+      "curatedBy": "auto"
+    },
+    {
+      "id": "gh-rudans-maaassistantwzwxq",
+      "sourceType": "github",
+      "canonicalUrl": "https://github.com/RudAns/MaaAssistantWZWXQ",
+      "title": "MaaAssistantWZWXQ",
+      "author": {
+        "name": "RudAns",
+        "handle": "RudAns",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/38862651?v=4",
+        "profileUrl": "https://github.com/RudAns"
+      },
+      "createdAt": "2026-09-22T04:15:30Z",
+      "excerpt": "王者万象棋全自动研究：只靠截图实时打排位——10 个感知小模型 + 微调 Laya 决策模型 + CGNet 局面网络，1100+ 局实战，白银打到至尊星耀 I",
+      "lang": "zh",
+      "code": {
+        "lang": "bash",
+        "snippet": "git clone https://github.com/RudAns/MaaAssistantWZWXQ.git\ncd MaaAssistantWZWXQ\nsetup_env.bat          # 建 .venv、装依赖（也可按 docs/usage.md 手动安装）"
+      },
+      "metrics": {
+        "stars": 36,
+        "forks": 7
+      },
+      "imageUrl": "https://opengraph.githubassets.com/1/RudAns/MaaAssistantWZWXQ",
+      "tags": [
+        "fine-tune"
+      ],
+      "variants": [],
+      "links": [],
+      "curatedAt": "2026-11-23T11:56:45.003Z",
       "curatedBy": "auto"
     },
     {
@@ -3598,7 +3514,7 @@
         "snippet": "pip install onnxruntime huggingface_hub tokenizers numpy\nhf download inferenceprince/laya-onnx-int8 --local-dir laya-onnx-int8"
       },
       "metrics": {
-        "likes": 1
+        "likes": 2
       },
       "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/inferenceprince/laya-onnx-int8.png",
       "tags": [
@@ -3714,7 +3630,7 @@
         "profileUrl": "https://huggingface.co/litert-community"
       },
       "createdAt": "2026-09-21T16:11:38.000Z",
-      "excerpt": "Run the multilingual checkpoint of convaiinnovations/laya on a phone GPU or NPU with LiteRT. Laya reads a text or a JSON state and answers questions you define at request time: pick one of several options, score on an ordinal scale, or give a yes/no probability. Each question is one forward pass. Validated with LiteRT 2.2.0 on a Samsung Galaxy S26 (SM-S942Q, Android 16): 51 ms of graph time per question at 256 tokens on the GPU with explicit FP32 computati...",
+      "excerpt": "The files in this repository run the multilingual checkpoint of convaiinnovations/laya with LiteRT on a phone GPU or NPU and on a desktop CPU. Laya reads a text or a JSON state and answers each question you define at request time in one forward pass: pick one option, score on an ordinal scale, or give a yes/no probability. On a Samsung Galaxy S26 a 256-token question takes 51 ms of graph time on the GPU and 36 ms on the Hexagon NPU.",
       "lang": "en",
       "translation": {
         "status": "pending",
@@ -3722,17 +3638,17 @@
         "detectedLang": "en"
       },
       "code": {
-        "lang": "python",
-        "snippet": "import json\nfrom pathlib import Path\nfrom laya_host import LayaHost\n\nassets = Path(\".\")\nquestions = {\n    \"intent\": {\n        \"type\": \"choice\",\n        \"instructions\": \"What does the customer need?\",\n        \"criteria\": {\"refund\": \"money returned\", \"help\": \"technical help\"},\n    }\n}\nwith LayaHost(\n    tokenizer_dir=assets,\n    main_graph_path=assets / \"laya_ml_s256_embeds_wfp16.tflite\",\n    act_graph_path=assets / \"laya_ml_act_head_fp32.tflite\",\n    window=256,\n    head_max_len=256,\n    temperatures_json=assets / \"laya_ml_calibration.json\",\n    embeddings_path=assets / \"token_embeddings_fp16.bin\",\n) as host:\n    result = host.predict(\"同じ支払いが二重に請求されました。返金をお願いします。\", questions)\n    print(json.dumps(result, ensure_ascii=False, indent=2))"
+        "lang": "bash",
+        "snippet": "python3 -m venv .venv && . .venv/bin/activate\npip install ai-edge-litert==2.1.6 ml-dtypes==0.6.0 transformers==5.17.0 tokenizers==0.23.2 numpy==2.5.3\nexport HF_HUB_DISABLE_XET=1\nhf download litert-community/Laya-Multilingual-LiteRT laya_host.py tokenizer.json tokenizer_config.json \\\n  laya_ml_s256_embeds_wfp16.tflite laya_ml_act_head_fp32.tflite laya_ml_calibration.json \\\n  token_embeddings_fp16.bin --local-dir laya\ncd laya"
       },
       "metrics": {
         "likes": 6
       },
       "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/litert-community/Laya-Multilingual-LiteRT.png",
       "tags": [
-        "classification",
         "scoring",
-        "multilingual"
+        "multilingual",
+        "deploy"
       ],
       "variants": [
         "multilingual"
@@ -4109,7 +4025,7 @@
         "snippet": "swift run -c release FluidUseLaya answer --state \"…\" --type choice \\\n    --instructions \"What does the customer want?\" --options \"refund|order status|technical help\"\nswift run -c release FluidUseLaya tetris --shortlist --describe graded --pieces 200  # headless Tetris, P(clean) per landing\nswift run -c release FluidUseLaya 2048 --precision lut8 --games 10\nswift run -c release FluidUseLaya benchmark --suites <mobius>/benchmark/suites.jsonl --reference <mobius>/benchmark/reference-rows.jsonl\nswift run -c release LayaTetrisDemo                              # SwiftUI: GLiClass/laya play Tetris\nswift run -c release GLiClass2048Demo                            # SwiftUI: GLiClass plays 2048\nswift run -c release Decision2048BenchDemo                       # SwiftUI: GLiClass vs laya at 2048"
       },
       "metrics": {
-        "stars": 547,
+        "stars": 548,
         "forks": 41
       },
       "imageUrl": "https://opengraph.githubassets.com/1/FluidInference/FluidUse",
@@ -4146,7 +4062,7 @@
         "snippet": "from transformers import AutoModel\n\nm = AutoModel.from_pretrained(\"cklxx/laya-browser\", trust_remote_code=True).to(\"cuda\")   # CPU works too\npage = {\"url\": ..., \"title\": ..., \"text\": ...,                     # the page: interactive elements + visible text\n        \"actions\": [{\"id\": \"e1\", \"kind\": \"fill\",  \"node\": 1, \"label\": \"Search packages\", \"role\": \"searchbox\"},\n                    {\"id\": \"e2\", \"kind\": \"click\", \"node\": 2, \"label\": \"argo\", \"role\": \"link\"}, ...]}\nd = m.decide(page, goal=\"Search packages for 'json' and open the package 'argo'.\", history=[])\nd[\"operation\"], d[\"action\"], d[\"confidence\"]                       # \"CLICK\", {\"id\": \"e2\", ...}, 0.88"
       },
       "metrics": {
-        "likes": 36
+        "likes": 37
       },
       "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/cklxx/laya-browser.png",
       "tags": [
@@ -4183,7 +4099,7 @@
         "snippet": "git clone https://github.com/wdobry/laya-playground\ncd laya-playground\nuv venv --python 3.12 && uv pip install laya\n.venv/bin/python server.py"
       },
       "metrics": {
-        "stars": 195,
+        "stars": 194,
         "forks": 47
       },
       "imageUrl": "https://opengraph.githubassets.com/1/wdobry/laya-playground",
@@ -4350,7 +4266,7 @@
         "detectedLang": "en"
       },
       "metrics": {
-        "likes": 16
+        "likes": 18
       },
       "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/mys/laya-multilingual-GGUF.png",
       "tags": [
@@ -4510,7 +4426,7 @@
         "snippet": "uv tool install \"edgejev[build]\"\nedgejev build --backend laya --out ./jev-int8"
       },
       "metrics": {
-        "stars": 41,
+        "stars": 43,
         "forks": 4
       },
       "imageUrl": "https://opengraph.githubassets.com/1/yzfly/edgejev",
@@ -4625,8 +4541,8 @@
         "snippet": "git clone https://github.com/0xBakeer/arbiter.git\ncd arbiter\n./run.sh setup      # .venv, torch, the deps, and the three checkpoints (2.3 GB)\n./run.sh serve      # http://localhost:8010"
       },
       "metrics": {
-        "stars": 35,
-        "forks": 3
+        "stars": 36,
+        "forks": 4
       },
       "imageUrl": "https://opengraph.githubassets.com/1/0xBakeer/arbiter",
       "tags": [
@@ -4791,7 +4707,7 @@
         "snippet": "pip install laya-coreml"
       },
       "metrics": {
-        "stars": 1639,
+        "stars": 1647,
         "forks": 140
       },
       "imageUrl": "https://raw.githubusercontent.com/mizorewww/laya-coreml/main/docs/assets/snake-demo.gif",
@@ -4829,8 +4745,8 @@
         "snippet": "npm install @receptron/laya"
       },
       "metrics": {
-        "stars": 1079,
-        "forks": 89
+        "stars": 1096,
+        "forks": 91
       },
       "imageUrl": "https://opengraph.githubassets.com/1/receptron/laya",
       "tags": [
@@ -4892,7 +4808,7 @@
         "snippet": "import laya\nfrom PIL import Image\n\nagent = laya.load_vlm(\"thaitea/laya-vision\")\nresult = agent.predict(\n    {\"image\": Image.open(\"photo.jpg\"), \"note\": \"customer says it arrived broken\"},\n    {\n        \"damage\":   {\"type\": \"score\",  \"instructions\": \"How much damage does the item show?\",\n                     \"criteria\": [\"none\", \"cosmetic: scratches or dents\", \"functional: parts broken or missing\", \"destroyed\"]},\n        \"category\": {\"type\": \"choice\", \"instructions\": \"What kind of item is this?\",\n                     \"criteria\": [\"electronics\", \"clothing\", \"furniture\", \"food\", \"other\"]},\n        \"outdoors\": {\"type\": \"noul\",   \"instructions\": \"Was the photo taken outdoors?\"},\n    },\n)\na = result[\"answers\"]\na[\"damage\"][\"score\"], a[\"category\"][\"choice\"], a[\"outdoors\"][\"noul\"]   # expected level 0-3, top option, P(true)"
       },
       "metrics": {
-        "stars": 114,
+        "stars": 117,
         "forks": 12
       },
       "imageUrl": "https://opengraph.githubassets.com/1/r33drichards/laya-vision",
@@ -4932,8 +4848,8 @@
         "snippet": "pip install laya-mlx"
       },
       "metrics": {
-        "stars": 7105,
-        "forks": 577
+        "stars": 7118,
+        "forks": 575
       },
       "imageUrl": "https://raw.githubusercontent.com/mizorewww/laya-mlx/main/docs/assets/snake-demo.gif",
       "tags": [
@@ -4994,7 +4910,7 @@
         "snippet": "> import laya\n> agent = laya.load(\"convaiinnovations/laya-multilingual\")\n> result = agent.predict(long_document, questions, max_len=8192)\n>"
       },
       "metrics": {
-        "likes": 426
+        "likes": 430
       },
       "imageUrl": "https://huggingface.co/convaiinnovations/laya/resolve/main/assets/logo-mark.png",
       "tags": [
@@ -5104,9 +5020,9 @@
         "snippet": "> result = router.predict(long_document, questions, model=\"multilingual\", max_len=8192)\n>"
       },
       "metrics": {
-        "likes": 5966
+        "likes": 6012
       },
-      "imageUrl": "https://raw.githubusercontent.com/NandhaKishorM/laya/main/assets/long_context_8192.png",
+      "imageUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/convaiinnovations/laya.png",
       "tags": [
         "routing",
         "multilingual"
@@ -5138,12 +5054,12 @@
         "detectedLang": "en"
       },
       "code": {
-        "lang": "bash",
-        "snippet": "python -m pip install laya"
+        "lang": "python",
+        "snippet": "> client = OpenAI(base_url=\"https://…/proxy/v1\", default_headers={\"x-vega-key\": \"vg_…\"})\n>"
       },
       "metrics": {
-        "stars": 35587,
-        "forks": 3192
+        "stars": 35845,
+        "forks": 3210
       },
       "imageUrl": "https://raw.githubusercontent.com/NandhaKishorM/laya/main/assets/logo-lockup.png",
       "tags": [
@@ -5205,8 +5121,8 @@
         "snippet": "cd nerve-v0.3.0\nbash scripts/install_dev17_profile.sh abtest-jev-dev17"
       },
       "metrics": {
-        "stars": 58,
-        "forks": 18
+        "stars": 61,
+        "forks": 19
       },
       "imageUrl": "https://opengraph.githubassets.com/1/keeltrace/hermes-nerve",
       "tags": [
@@ -5242,7 +5158,7 @@
         "snippet": "curl -fsSL https://raw.githubusercontent.com/itsmostafa/system-one-connector/main/install.sh | sh"
       },
       "metrics": {
-        "stars": 361,
+        "stars": 366,
         "forks": 42
       },
       "imageUrl": "https://opengraph.githubassets.com/1/itsmostafa/system-one-connector",
@@ -5279,8 +5195,8 @@
         "snippet": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
       },
       "metrics": {
-        "stars": 824,
-        "forks": 126
+        "stars": 835,
+        "forks": 130
       },
       "imageUrl": "https://opengraph.githubassets.com/1/aayushch/laya",
       "tags": [
