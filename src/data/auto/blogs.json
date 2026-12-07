@@ -55,6 +55,17 @@
     "curatedAt": "2026-09-28T09:29:40.856Z"
   },
   {
+    "id": "medium-medium-com-madhumurikoti-can-a-vision-model-guide-a-genetic-algorithm-what-worked-what-failed-and-why-29405648e714",
+    "canonicalUrl": "https://medium.com/@madhumurikoti/can-a-vision-model-guide-a-genetic-algorithm-what-worked-what-failed-and-why-29405648e714?source=rss------laya-5",
+    "title": "Can a Vision Model Guide a Genetic Algorithm? What Worked, What Failed, and Why",
+    "author": "Madhu M",
+    "createdAt": "2026-12-06T03:54:10.000Z",
+    "description": "<div class=\"medium-feed-item\"><p class=\"medium-feed-image\"><a href=\"https://medium.com/@madhumurikoti/can-a-vision-model-guide-a-genetic-algorithm-what-worked-what-failed-and-why-29405648e714?source=rss------laya-5\"><img src=\"https://cdn-images-1.medium.com/max/1600/1*cNFMWVsmVAYeTX59vPSjJg.png\" width=\"1600\"></a></p><p class=\"medium-feed-snippet\">Laya Vision &#xD7; NSGA-II: learning a visual fitness component</p><p class=\"medium-feed-link\"><a href=\"https://medium.com/@madhumurikoti/can-a-vision-model-guide-a-genetic-algorithm-what-worked-what-failed-and-why-29405648e714?source=rss------laya-5\">Continue reading on Medium »</a></p></div>",
+    "imageUrl": "https://cdn-images-1.medium.com/max/1600/1*cNFMWVsmVAYeTX59vPSjJg.png",
+    "links": [],
+    "curatedAt": "2026-12-07T12:51:04.319Z"
+  },
+  {
     "id": "medium-pub-towardsai-net-the-same-tests-the-same-ring-vegaml-in-the-decision-model-ring-53b83667101a",
     "canonicalUrl": "https://pub.towardsai.net/the-same-tests-the-same-ring-vegaml-in-the-decision-model-ring-53b83667101a?source=rss------laya-5",
     "title": "The Same Tests, the Same Ring: VegaML in the Decision-Model Ring",
@@ -106,28 +117,6 @@
     "createdAt": "2026-10-25T13:32:25.000Z",
     "description": "<div class=\"medium-feed-item\"><p class=\"medium-feed-image\"><a href=\"https://harshc252.medium.com/laya-vision-inside-out-1437293da94f?source=rss------laya-5\"><img src=\"https://cdn-images-1.medium.com/max/800/1*use93oH4KrzxPMlXEN3WSg.gif\" width=\"800\"></a></p><p class=\"medium-feed-snippet\">How a small model reads an eye photo, picks an answer, and learns from 2,721 images. From zero, with moving diagrams and the real code.</p><p class=\"medium-feed-link\"><a href=\"https://harshc252.medium.com/laya-vision-inside-out-1437293da94f?source=rss------laya-5\">Continue reading on Medium »</a></p></div>",
     "imageUrl": "https://cdn-images-1.medium.com/max/800/1*use93oH4KrzxPMlXEN3WSg.gif",
-    "links": [],
-    "curatedAt": "2026-10-26T08:38:33.755Z"
-  },
-  {
-    "id": "medium-blog-cubed-run-laya-vs-jev-when-your-ai-application-needs-a-decision-model-not-a-chatbot-4fd58b23d06f",
-    "canonicalUrl": "https://blog.cubed.run/laya-vs-jev-when-your-ai-application-needs-a-decision-model-not-a-chatbot-4fd58b23d06f?source=rss------laya-5",
-    "title": "Laya vs. Jev: When Your AI Application Needs a Decision Model, Not a Chatbot",
-    "author": "Robi Kumar Tomar",
-    "createdAt": "2026-10-24T06:04:42.000Z",
-    "description": "<div class=\"medium-feed-item\"><p class=\"medium-feed-image\"><a href=\"https://blog.cubed.run/laya-vs-jev-when-your-ai-application-needs-a-decision-model-not-a-chatbot-4fd58b23d06f?source=rss------laya-5\"><img src=\"https://cdn-images-1.medium.com/max/1365/1*BC6qMHZyYUCsYKvI2W_zaA.png\" width=\"1365\"></a></p><p class=\"medium-feed-snippet\">LLMs are powerful, but not every software task needs generated text. Explore Laya and Jev, compare their architectural trade-offs, and&#x2026;</p><p class=\"medium-feed-link\"><a href=\"https://blog.cubed.run/laya-vs-jev-when-your-ai-application-needs-a-decision-model-not-a-chatbot-4fd58b23d06f?source=rss------laya-5\">Continue reading on Cubed »</a></p></div>",
-    "imageUrl": "https://cdn-images-1.medium.com/max/1365/1*BC6qMHZyYUCsYKvI2W_zaA.png",
-    "links": [],
-    "curatedAt": "2026-10-26T08:38:33.755Z"
-  },
-  {
-    "id": "medium-pub-towardsai-net-i-fine-tuned-a-local-model-to-match-a-hosted-model-35a4a8a650db",
-    "canonicalUrl": "https://pub.towardsai.net/i-fine-tuned-a-local-model-to-match-a-hosted-model-35a4a8a650db?source=rss------laya-5",
-    "title": "I Fine-Tuned a Local Model to Match a Hosted Model.",
-    "author": "Cameron Jagoe",
-    "createdAt": "2026-10-21T18:57:40.000Z",
-    "description": "<div class=\"medium-feed-item\"><p class=\"medium-feed-image\"><a href=\"https://pub.towardsai.net/i-fine-tuned-a-local-model-to-match-a-hosted-model-35a4a8a650db?source=rss------laya-5\"><img src=\"https://cdn-images-1.medium.com/max/1448/1*K44KmE-v4v0wniZ41Y8lbQ.png\" width=\"1448\"></a></p><p class=\"medium-feed-snippet\">Fine-tuned on the same 11,010 human-reviewed pairs my production auditors learned from, a self-hosted Laya model reached the hosted&#x2026;</p><p class=\"medium-feed-link\"><a href=\"https://pub.towardsai.net/i-fine-tuned-a-local-model-to-match-a-hosted-model-35a4a8a650db?source=rss------laya-5\">Continue reading on Towards AI »</a></p></div>",
-    "imageUrl": "https://cdn-images-1.medium.com/max/1448/1*K44KmE-v4v0wniZ41Y8lbQ.png",
     "links": [],
     "curatedAt": "2026-10-26T08:38:33.755Z"
   }
